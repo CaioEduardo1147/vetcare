@@ -1,0 +1,40 @@
+<%- include('../partials/header') %>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Consultas</h1>
+  <a class="btn btn-vetcare" href="/consultas/novo"><i class="bi bi-plus-lg"></i> Nova consulta</a>
+</div>
+<form class="row g-2 mb-3" method="get" action="/consultas">
+  <div class="col-md-3"><input class="form-control" name="animal" value="<%= filtros.animal %>" placeholder="Nome do animal" aria-label="Nome do animal"></div>
+  <div class="col-md-3"><input class="form-control" name="veterinario" value="<%= filtros.veterinario %>" placeholder="Veterinário" aria-label="Veterinário"></div>
+  <div class="col-md-2"><input class="form-control" type="date" name="data" value="<%= filtros.data %>" aria-label="Data"></div>
+  <div class="col-md-2">
+    <select class="form-select" name="situacao" aria-label="Situação">
+      <option value="">Todas</option>
+      <% situacoes.forEach((s) => { %><option <%= filtros.situacao === s ? 'selected' : '' %>><%= s %></option><% }) %>
+    </select>
+  </div>
+  <div class="col-md-2 d-flex gap-2">
+    <button class="btn btn-vetcare" title="Pesquisar" aria-label="Pesquisar"><i class="bi bi-search"></i></button>
+    <a class="btn btn-outline-secondary" href="/consultas">Limpar</a>
+  </div>
+</form>
+<div class="card table-responsive">
+  <table class="table table-hover align-middle mb-0">
+    <thead><tr><th>Data e hora</th><th>Animal</th><th>Veterinário</th><th>Motivo</th><th>Situação</th><th class="text-end">Ações</th></tr></thead>
+    <tbody>
+      <% const cores = { Agendada: 'primary', Realizada: 'success', Cancelada: 'secondary' }; %>
+      <% consultas.forEach((c) => { %>
+        <tr>
+          <td><%= formatarDataHora(c.dataHora) %></td>
+          <td><%= c.animalId?.nome || '-' %></td>
+          <td><%= c.veterinario %></td>
+          <td><%= c.motivo %></td>
+          <td><span class="badge text-bg-<%= cores[c.situacao] %>"><%= c.situacao %></span></td>
+          <td><%- include('../partials/acoes', { url: '/consultas/' + c._id }) %></td>
+        </tr>
+      <% }) %>
+      <% if (!consultas.length) { %><tr><td colspan="6" class="text-center text-secondary py-4">Nenhuma consulta encontrada.</td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>

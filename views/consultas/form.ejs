@@ -1,0 +1,40 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-3"><%= titulo %></h1>
+<%- include('../partials/erros') %>
+<% if (!animais.length) { %><div class="alert alert-info">Cadastre primeiro um <a href="/animais/novo">animal</a>.</div><% } %>
+<form class="card card-body" method="post" action="<%= consulta._id ? '/consultas/' + consulta._id + '?_method=PUT' : '/consultas' %>">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label" for="animalId">Animal *</label>
+      <select class="form-select" id="animalId" name="animalId" required>
+        <option value="">Selecione...</option>
+        <% animais.forEach((a) => { %>
+          <option value="<%= a._id %>" <%= String(consulta.animalId) === String(a._id) ? 'selected' : '' %>><%= a.nome %> — tutor: <%= a.tutorId?.nome || '-' %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="dataHora">Data e hora *</label>
+      <input class="form-control" type="datetime-local" id="dataHora" name="dataHora" value="<%= paraInputDataHora(consulta.dataHora) %>" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="veterinario">Veterinário *</label>
+      <input class="form-control" id="veterinario" name="veterinario" value="<%= consulta.veterinario || '' %>" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="situacao">Situação *</label>
+      <select class="form-select" id="situacao" name="situacao">
+        <% situacoes.forEach((s) => { %><option <%= consulta.situacao === s ? 'selected' : '' %>><%= s %></option><% }) %>
+      </select>
+    </div>
+    <div class="col-12">
+      <label class="form-label" for="motivo">Motivo *</label>
+      <textarea class="form-control" id="motivo" name="motivo" rows="3" required><%= consulta.motivo || '' %></textarea>
+    </div>
+  </div>
+  <div class="mt-4 d-flex gap-2">
+    <button class="btn btn-vetcare">Salvar</button>
+    <a class="btn btn-outline-secondary" href="/consultas">Cancelar</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>

@@ -1,0 +1,18 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-3">Detalhes da consulta</h1>
+<div class="card card-body mb-3">
+  <dl class="row mb-0">
+    <dt class="col-sm-3">Data e hora</dt><dd class="col-sm-9"><%= formatarDataHora(consulta.dataHora) %></dd>
+    <dt class="col-sm-3">Animal</dt>
+    <dd class="col-sm-9">
+      <% if (consulta.animalId) { %><a href="/animais/<%= consulta.animalId._id %>"><%= consulta.animalId.nome %></a><% } else { %>-<% } %>
+    </dd>
+    <dt class="col-sm-3">Tutor</dt><dd class="col-sm-9"><%= consulta.animalId?.tutorId?.nome || '-' %></dd>
+    <dt class="col-sm-3">Veterinário</dt><dd class="col-sm-9"><%= consulta.veterinario %></dd>
+    <dt class="col-sm-3">Motivo</dt><dd class="col-sm-9"><%= consulta.motivo %></dd>
+    <dt class="col-sm-3">Situação</dt><dd class="col-sm-9"><%= consulta.situacao %></dd>
+  </dl>
+</div>
+<a class="btn btn-vetcare" href="/consultas/<%= consulta._id %>/editar">Editar</a>
+<a class="btn btn-outline-secondary" href="/consultas">Voltar</a>
+<%- include('../partials/footer') %>
