@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+<h1 class="h3 mb-4">Dashboard</h1>
+<div class="row g-3 mb-4">
+  <% [
+    ['Tutores', tutores, '/tutores', 'people'],
+    ['Animais', animais, '/animais', 'heart'],
+    ['Consultas', consultas, '/consultas', 'calendar2-week'],
+    ['Agendadas', agendadas, '/consultas?situacao=Agendada', 'clock']
+  ].forEach(([nome, total, url, icone]) => { %>
+    <div class="col-6 col-lg-3">
+      <a href="<%= url %>" class="card card-resumo h-100 text-decoration-none">
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <div>
+            <div class="text-secondary"><%= nome %></div>
+            <div class="display-6 fw-bold"><%= total %></div>
+          </div>
+          <i class="bi bi-<%= icone %> fs-1"></i>
+        </div>
+      </a>
+    </div>
+  <% }) %>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-4">
+  <a class="btn btn-vetcare" href="/tutores/novo"><i class="bi bi-plus-lg"></i> Novo tutor</a>
+  <a class="btn btn-vetcare" href="/animais/novo"><i class="bi bi-plus-lg"></i> Novo animal</a>
+  <a class="btn btn-vetcare" href="/consultas/novo"><i class="bi bi-plus-lg"></i> Nova consulta</a>
+</div>
+
+<div class="card">
+  <div class="card-header fw-semibold">Próximas consultas agendadas</div>
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead><tr><th>Data e hora</th><th>Animal</th><th>Veterinário</th><th>Motivo</th></tr></thead>
+      <tbody>
+        <% proximas.forEach((c) => { %>
+          <tr>
+            <td><a href="/consultas/<%= c._id %>"><%= formatarDataHora(c.dataHora) %></a></td>
+            <td><%= c.animalId?.nome || '-' %></td>
+            <td><%= c.veterinario %></td>
+            <td><%= c.motivo %></td>
+          </tr>
+        <% }) %>
+        <% if (!proximas.length) { %><tr><td colspan="4" class="text-center text-secondary">Nenhuma consulta futura.</td></tr><% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('partials/footer') %>

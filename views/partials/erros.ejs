@@ -1,0 +1,5 @@
+<% if (erros.length) { %>
+  <div class="alert alert-danger">
+    <ul class="mb-0"><% erros.forEach((e) => { %><li><%= e %></li><% }) %></ul>
+  </div>
+<% } %>
