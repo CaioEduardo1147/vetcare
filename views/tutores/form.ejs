@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-3"><%= titulo %></h1>
+<%- include('../partials/erros') %>
+<form class="card card-body" method="post" action="<%= tutor._id ? '/tutores/' + tutor._id + '?_method=PUT' : '/tutores' %>">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label" for="nome">Nome *</label>
+      <input class="form-control" id="nome" name="nome" value="<%= tutor.nome || '' %>" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="telefone">Telefone *</label>
+      <input class="form-control" type="tel" id="telefone" name="telefone" value="<%= tutor.telefone || '' %>" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="email">E-mail</label>
+      <input class="form-control" type="email" id="email" name="email" value="<%= tutor.email || '' %>">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="endereco">Endereço</label>
+      <input class="form-control" id="endereco" name="endereco" value="<%= tutor.endereco || '' %>">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="ativo">Situação *</label>
+      <select class="form-select" id="ativo" name="ativo">
+        <option value="true" <%= tutor.ativo ? 'selected' : '' %>>Ativo</option>
+        <option value="false" <%= tutor.ativo ? '' : 'selected' %>>Inativo</option>
+      </select>
+    </div>
+  </div>
+  <div class="mt-4 d-flex gap-2">
+    <button class="btn btn-vetcare">Salvar</button>
+    <a class="btn btn-outline-secondary" href="/tutores">Cancelar</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>

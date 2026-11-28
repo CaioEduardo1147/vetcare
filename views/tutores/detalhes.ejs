@@ -1,0 +1,18 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-3"><%= tutor.nome %></h1>
+<div class="card card-body mb-3">
+  <dl class="row mb-0">
+    <dt class="col-sm-3">Telefone</dt><dd class="col-sm-9"><%= tutor.telefone %></dd>
+    <dt class="col-sm-3">E-mail</dt><dd class="col-sm-9"><%= tutor.email || '-' %></dd>
+    <dt class="col-sm-3">Endereço</dt><dd class="col-sm-9"><%= tutor.endereco || '-' %></dd>
+    <dt class="col-sm-3">Situação</dt><dd class="col-sm-9"><%= tutor.ativo ? 'Ativo' : 'Inativo' %></dd>
+    <dt class="col-sm-3">Animais</dt>
+    <dd class="col-sm-9">
+      <% animais.forEach((a) => { %><a class="d-block" href="/animais/<%= a._id %>"><%= a.nome %> (<%= a.especie %>)</a><% }) %>
+      <%= animais.length ? '' : '-' %>
+    </dd>
+  </dl>
+</div>
+<a class="btn btn-vetcare" href="/tutores/<%= tutor._id %>/editar">Editar</a>
+<a class="btn btn-outline-secondary" href="/tutores">Voltar</a>
+<%- include('../partials/footer') %>

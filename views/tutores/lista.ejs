@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Tutores</h1>
+  <a class="btn btn-vetcare" href="/tutores/novo"><i class="bi bi-plus-lg"></i> Novo tutor</a>
+</div>
+<form class="row g-2 mb-3" method="get" action="/tutores">
+  <div class="col-12 col-md"><input class="form-control" name="busca" value="<%= busca %>" placeholder="Pesquisar por nome, telefone ou e-mail"></div>
+  <div class="col-auto"><button class="btn btn-vetcare"><i class="bi bi-search"></i> Pesquisar</button></div>
+  <div class="col-auto"><a class="btn btn-outline-secondary" href="/tutores">Limpar</a></div>
+</form>
+<div class="card table-responsive">
+  <table class="table table-hover align-middle mb-0">
+    <thead><tr><th>Nome</th><th>Telefone</th><th>E-mail</th><th>Situação</th><th class="text-end">Ações</th></tr></thead>
+    <tbody>
+      <% tutores.forEach((t) => { %>
+        <tr>
+          <td><%= t.nome %></td>
+          <td><%= t.telefone %></td>
+          <td><%= t.email || '-' %></td>
+          <td><span class="badge text-bg-<%= t.ativo ? 'success' : 'secondary' %>"><%= t.ativo ? 'Ativo' : 'Inativo' %></span></td>
+          <td><%- include('../partials/acoes', { url: '/tutores/' + t._id }) %></td>
+        </tr>
+      <% }) %>
+      <% if (!tutores.length) { %><tr><td colspan="5" class="text-center text-secondary py-4">Nenhum tutor encontrado.</td></tr><% } %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>
