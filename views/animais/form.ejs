@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-3"><%= titulo %></h1>
+<%- include('../partials/erros') %>
+<% if (!tutores.length) { %><div class="alert alert-info">Cadastre primeiro um <a href="/tutores/novo">tutor</a>.</div><% } %>
+<form class="card card-body" method="post" action="<%= animal._id ? '/animais/' + animal._id + '?_method=PUT' : '/animais' %>">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label" for="nome">Nome *</label>
+      <input class="form-control" id="nome" name="nome" value="<%= animal.nome || '' %>" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="especie">Espécie *</label>
+      <input class="form-control" id="especie" name="especie" value="<%= animal.especie || '' %>" list="especies" required>
+      <datalist id="especies"><option value="Cachorro"><option value="Gato"><option value="Ave"><option value="Coelho"></datalist>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="raca">Raça</label>
+      <input class="form-control" id="raca" name="raca" value="<%= animal.raca || '' %>">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="dataNascimento">Data de nascimento</label>
+      <input class="form-control" type="date" id="dataNascimento" name="dataNascimento" value="<%= paraInputData(animal.dataNascimento) %>">
+    </div>
+    <div class="col-12">
+      <label class="form-label" for="tutorId">Tutor *</label>
+      <select class="form-select" id="tutorId" name="tutorId" required>
+        <option value="">Selecione...</option>
+        <% tutores.forEach((t) => { %>
+          <option value="<%= t._id %>" <%= String(animal.tutorId) === String(t._id) ? 'selected' : '' %>><%= t.nome %> — <%= t.telefone %></option>
+        <% }) %>
+      </select>
+    </div>
+  </div>
+  <div class="mt-4 d-flex gap-2">
+    <button class="btn btn-vetcare">Salvar</button>
+    <a class="btn btn-outline-secondary" href="/animais">Cancelar</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>
